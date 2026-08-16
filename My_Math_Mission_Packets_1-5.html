@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>My Math Mission • Packets 1–5</title>
+<style>
+:root{--bg:#f7f8fc;--card:#fff;--ink:#20243a;--muted:#697087;--line:#e5e7ef;--purple:#7057e8;--blue:#3aa9e8;--green:#18a66a;--yellow:#f4b740;--pink:#ed6fa8;--shadow:0 12px 35px rgba(50,44,100,.09)}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:linear-gradient(135deg,#faf7ff 0%,#eef8ff 100%);color:var(--ink)}
+button,input,textarea,select{font:inherit}.wrap{max-width:1100px;margin:auto;padding:18px}
+.hero{color:white;border-radius:28px;padding:28px;background:linear-gradient(135deg,#7057e8,#3caee9);box-shadow:var(--shadow)}
+.hero h1{font-size:clamp(32px,6vw,52px);margin:0 0 5px}.hero p{margin:0;opacity:.94;font-size:17px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:22px}.stat{background:#ffffff22;border:1px solid #ffffff38;border-radius:17px;padding:13px}.stat b{display:block;font-size:25px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:23px;box-shadow:var(--shadow);padding:20px}.dashboard{display:grid;grid-template-columns:1.35fr .65fr;gap:18px;margin:18px 0}
+.bar{height:18px;background:#ececf3;border-radius:99px;overflow:hidden}.fill{height:100%;width:0;background:linear-gradient(90deg,#7057e8,#3caee9);transition:width .35s}
+.message{font-weight:700;margin:12px 0 0}.packet{margin:18px 0}.packet.done{border:2px solid var(--green)}
+.packetTop{display:flex;justify-content:space-between;gap:15px;align-items:flex-start}.eyebrow{text-transform:uppercase;letter-spacing:.08em;font-size:12px;font-weight:800;color:var(--muted)}
+.packet h2{margin:3px 0;font-size:27px}.subtitle{margin:0;color:var(--muted)}
+.badge{white-space:nowrap;border-radius:99px;padding:7px 11px;background:#f0edff;color:#5847c9;font-weight:800;font-size:13px}
+.progressLine{display:flex;justify-content:space-between;margin:17px 0 7px;font-size:13px;color:var(--muted);font-weight:700}
+.task{display:flex;align-items:center;gap:11px;border-top:1px solid var(--line);padding:12px 3px}
+.task input{width:21px;height:21px;accent-color:var(--purple);flex:0 0 auto}.task label{flex:1}.task.completed label{text-decoration:line-through;color:#9499a8}
+.task select{border:1px solid var(--line);border-radius:9px;padding:5px 7px;background:#fafafe;color:var(--ink);font-size:12px}
+.notes{width:100%;min-height:72px;margin-top:13px;border:1px solid var(--line);border-radius:12px;padding:10px;resize:vertical;background:#fbfbfe}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:13px}.btn{border:0;border-radius:12px;padding:10px 14px;font-weight:800}.primary{background:var(--purple);color:white}.light{background:#f0eff7;color:#514a70}.green{background:#e6f8ef;color:#117b52}
+.jump{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}.jump button{border:1px solid var(--line);background:white;border-radius:99px;padding:8px 12px;font-weight:800;color:#555c70}
+.wins{font-size:15px;line-height:1.8}.win{display:inline-block;background:#fff5d9;border-radius:10px;padding:3px 8px;margin:2px}
+details summary{cursor:pointer;font-weight:800}.fine{font-size:12px;color:var(--muted);line-height:1.5}footer{text-align:center;padding:25px;color:var(--muted);font-size:12px}
+@media(max-width:720px){.stats,.dashboard{grid-template-columns:1fr}.task{align-items:flex-start}.task select{max-width:95px}.wrap{padding:11px}.hero{padding:22px;border-radius:22px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<section class="hero">
+  <h1>🌟 My Math Mission</h1>
+  <p>Packets 1–5 • Check things off as you finish them!</p>
+  <div class="stats">
+    <div class="stat"><span>Packets complete</span><b id="packetStat">0 / 5</b></div>
+    <div class="stat"><span>Overall progress</span><b id="pctStat">0%</b></div>
+    <div class="stat"><span>Assignments done</span><b id="taskStat">0</b></div>
+  </div>
+</section>
+
+<div class="jump" id="jump"></div>
+
+<section class="dashboard">
+  <div class="card">
+    <h2>🎯 My Progress</h2>
+    <div class="bar"><div class="fill" id="overallFill"></div></div>
+    <div class="message" id="message">Ready when you are! 🚀</div>
+  </div>
+  <div class="card">
+    <h2>🏆 My Wins</h2>
+    <div class="wins" id="wins">Finish an assignment to start earning wins!</div>
+  </div>
+</section>
+
+<main id="packets"></main>
+
+<section class="card">
+<details>
+<summary>👨‍👩‍👧 Parent Tools</summary>
+<div style="margin-top:14px">
+<p class="fine">Progress saves automatically in this browser. The tracker does not send progress anywhere. The packet contents remain in the original Google Drive files.</p>
+<div class="actions">
+<button class="btn primary" onclick="openDrive()">📂 Open Google Drive</button>
+<button class="btn light" onclick="exportProgress()">💾 Save Progress File</button>
+<button class="btn light" onclick="importProgress()">📥 Load Progress File</button>
+<button class="btn light" onclick="resetProgress()">↺ Reset</button>
+</div>
+<input id="fileInput" type="file" accept=".json" style="display:none" onchange="loadFile(event)">
+</div>
+</details>
+</section>
+<footer>Made for learning 💜 • Your progress is saved on this device.</footer>
+</div>
+
+<script>
+const DRIVE="https://drive.google.com/drive/folders/1nFEM0NVSjmK5b-h4AkApyQnjCrv1D8Yw?usp=drive_link";
+const DATA=[{"id": 1, "title": "Rational Number Operations", "emoji": "🔢", "subtitle": "Unit 1 • Work with positive and negative numbers", "items": ["Student Handout 1 — Representations on the Number Line", "Homework 1", "Student Handout 2 — Adding Integers", "Homework 2", "Student Handout 3 — Subtracting Integers", "Homework 3", "Student Handout 4 — Adding & Subtracting Rational Numbers I", "Homework 4", "Student Handout 5 — Adding & Subtracting Rational Numbers II", "Homework 5", "Student Handout 6 — Mixed Practice with Rational Numbers I", "Homework 6", "Quiz 1 — Adding & Subtracting Rationals", "Student Handout 7 — Multiplying & Dividing Integers", "Homework 7", "Student Handout 8 — Multiplying & Dividing Rational Numbers", "Homework 8", "Student Handout 9 — Mixed Practice with Rational Numbers II", "Homework 9", "Unit Study Guide", "Unit Test"], "source": "7thCCSS-Rational-Number-Operations-Student-Handouts-2021-1.pdf"}, {"id": 2, "title": "Expressions & Equations", "emoji": "✏️", "subtitle": "Unit 2 • Simplify expressions and solve equations", "items": ["Student Handout 1 — Simplifying Expressions", "Homework 1", "Student Handout 2 — The Distributive Property", "Homework 2", "Student Handout 3 — Distributing a Negative Number", "Homework 3", "Quiz 1 — Expressions", "Student Handout 4 — One-Step Equations", "Homework 4", "Student Handout 5 — Two-Step Equations", "Homework 5", "Student Handout 6 — Two-Step Equations with Rational Numbers", "Homework 6", "Student Handout 7 — Multi-Step Equations with the Distributive Property", "Homework 7", "Quiz 2 — Solving Equations", "Student Handout 8 — Writing Equations", "Homework 8", "Student Handout 9 — Applying Multi-Step Equations", "Homework 9", "Unit Study Guide", "Unit Test"], "source": "7thCCSS-Expressions-and-Equations-Student-Handouts-2021-1.pdf"}, {"id": 3, "title": "Inequalities", "emoji": "⚖️", "subtitle": "Unit 3 • Solve, graph, and apply inequalities", "items": ["Student Handout 1 — Intro to Inequalities", "Homework 1", "Student Handout 2 — One-Step Inequalities", "Homework 2", "Student Handout 3 — Two-Step Inequalities", "Homework 3", "Quiz 1 — Inequalities", "Student Handout 4 — Writing Inequalities", "Homework 4", "Student Handout 5 — Application of Inequalities", "Homework 5", "Unit Study Guide", "Unit Test"], "source": "7thCCSS-Inequalities-Student-Handouts-2021.pdf"}, {"id": 4, "title": "Proportional Relationships", "emoji": "📈", "subtitle": "Unit 4 • Understand rates, tables, graphs, and equations", "items": ["Student Handout 1 — Constant of Proportionality", "Homework 1", "Student Handout 2 — Proportional Relationships: Tables", "Homework 2", "Student Handout 3 — Proportional Relationships: Graphs", "Homework 3", "Student Handout 4 — Representing Proportional Relationships", "Homework 4", "Student Handout 5 — Non-Proportional Relationships", "Homework 5", "Quiz 1 — Proportional Relationships", "Student Handout 6 — Fractional Unit Rates", "Homework 6", "Unit Study Guide", "Unit Test"], "source": "7thCCSS-Proportional-Relationships-Student-Handouts-2021-1.pdf"}, {"id": 5, "title": "Percents", "emoji": "💯", "subtitle": "Unit 5 • Ratios, percents, percent change, and applications", "items": ["Student Handout 1 — Ratios & Proportions", "Homework 1", "Student Handout 2 — Intro to Percents", "Homework 2", "Student Handout 3 — Application of Percents", "Homework 3", "Quiz 1 — Percents", "Student Handout 4 — Multi-Step Percent Application", "Homework 4", "Student Handout 5 — Percent of Change", "Homework 5", "Student Handout 6 — Percent Error", "Homework 6", "Student Handout 7 — Simple Interest", "Homework 7", "Unit Study Guide", "Unit Test"], "source": "7thCCSS-Percents-Student-Handouts-2021.pdf"}];
+const KEY="mathMissionPackets1to5_v2";
+
+function fresh(){
+ return {packets:DATA.map(p=>({id:p.id,notes:"",items:p.items.map((name,i)=>({name,done:false,status:"Not started"}))}))};
+}
+let state=JSON.parse(localStorage.getItem(KEY)||"null")||fresh();
+function save(){localStorage.setItem(KEY,JSON.stringify(state));}
+function pct(p){return Math.round(p.items.filter(x=>x.done).length/p.items.length*100)}
+function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[c]))}
+
+function render(){
+ const main=document.getElementById("packets"),jump=document.getElementById("jump");
+ main.innerHTML="";jump.innerHTML="";
+ let total=0,done=0,complete=0;
+ DATA.forEach((d,i)=>{
+   const p=state.packets[i], pc=pct(p), n=p.items.length;
+   total+=n;done+=p.items.filter(x=>x.done).length;if(pc===100)complete++;
+   const j=document.createElement("button");j.textContent=d.emoji+" "+d.id;j.onclick=()=>document.getElementById("packet"+d.id).scrollIntoView({behavior:"smooth"});jump.appendChild(j);
+   const article=document.createElement("section");article.className="card packet"+(pc===100?" done":"");article.id="packet"+d.id;
+   article.innerHTML=`<div class="packetTop"><div><div class="eyebrow">Packet ${d.id} of 5</div><h2>${d.emoji} ${esc(d.title)}</h2><p class="subtitle">${esc(d.subtitle)}</p></div><div class="badge">${pc===100?"🏆 Complete":pc+"%"}</div></div>
+   <div class="progressLine"><span>${p.items.filter(x=>x.done).length} of ${n} assignments complete</span><span>${pc}%</span></div>
+   <div class="bar"><div class="fill" style="width:${pc}%"></div></div>
+   <div style="margin-top:12px">${p.items.map((x,j)=>`<div class="task ${x.done?"completed":""}">
+   <input type="checkbox" ${x.done?"checked":""} onchange="toggle(${i},${j})">
+   <label>${esc(x.name)}</label>
+   <select onchange="setStatus(${i},${j},this.value)">
+   ${["Not started","In progress","Complete"].map(s=>`<option ${x.status===s?"selected":""}>${s}</option>`).join("")}
+   </select></div>`).join("")}</div>
+   <textarea class="notes" placeholder="Optional note for this packet..." onchange="setNote(${i},this.value)">${esc(p.notes)}</textarea>
+   <div class="actions"><button class="btn green" onclick="completePacket(${i})">${pc===100?"✓ Packet Complete":"Finish This Packet"}</button></div>`;
+   main.appendChild(article);
+ });
+ const overall=Math.round(done/total*100);
+ document.getElementById("packetStat").textContent=complete+" / 5";
+ document.getElementById("pctStat").textContent=overall+"%";
+ document.getElementById("taskStat").textContent=done;
+ document.getElementById("overallFill").style.width=overall+"%";
+ document.getElementById("message").textContent=overall===100?"🎉 You finished all 5 packets! AMAZING!":overall>=80?"🔥 You're almost there!":overall>=50?"💪 More than halfway! Keep going!":overall>0?"🌱 Great start — keep it going!":"Ready when you are! 🚀";
+ const wins=[];
+ if(done>=1)wins.push("⭐ First assignment");
+ if(done>=5)wins.push("🌟 5 assignments");
+ if(complete>=1)wins.push("🏆 First packet");
+ if(complete>=3)wins.push("🚀 3 packets");
+ if(complete===5)wins.push("👑 ALL FIVE!");
+ document.getElementById("wins").innerHTML=wins.length?wins.map(w=>`<span class="win">${w}</span>`).join(" "):"Finish an assignment to start earning wins!";
+}
+function toggle(i,j){state.packets[i].items[j].done=!state.packets[i].items[j].done;if(state.packets[i].items[j].done)state.packets[i].items[j].status="Complete";save();render()}
+function setStatus(i,j,v){state.packets[i].items[j].status=v;state.packets[i].items[j].done=v==="Complete";save();render()}
+function setNote(i,v){state.packets[i].notes=v;save()}
+function completePacket(i){state.packets[i].items.forEach(x=>{x.done=true;x.status="Complete"});save();render();document.getElementById("packet"+(i+1)).scrollIntoView({behavior:"smooth"})}
+function openDrive(){window.open(DRIVE,"_blank")}
+function exportProgress(){const blob=new Blob([JSON.stringify(state,null,2)],{type:"application/json"});const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="My_Math_Mission_Progress.json";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),500)}
+function importProgress(){document.getElementById("fileInput").click()}
+function loadFile(e){const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const x=JSON.parse(r.result);if(!x.packets||x.packets.length!==5)throw 0;state=x;save();render();alert("Progress loaded!")}catch{alert("That file does not look like a valid Math Mission progress file.")}};r.readAsText(f)}
+function resetProgress(){if(confirm("Reset all five packets? This cannot be undone.")){state=fresh();save();render()}}
+render();
+</script>
+</body>
+</html>
