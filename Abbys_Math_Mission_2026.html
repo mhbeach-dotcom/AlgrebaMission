@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Abby's Math Mission • 2026</title>
+<style>
+:root{--bg:#f6f7fc;--card:#fff;--ink:#17213d;--muted:#697087;--line:#e3e6ef;--purple:#7057e8;--blue:#35a8e5;--green:#18a66a;--gold:#f0b43c;--red:#dc5b67;--shadow:0 12px 34px rgba(54,46,105,.09)}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:linear-gradient(135deg,#faf8ff,#eef8ff);color:var(--ink)}
+button,input,textarea,select{font:inherit}button{cursor:pointer}.wrap{max-width:1120px;margin:auto;padding:16px}
+.hero{color:#fff;border-radius:28px;padding:27px;background:linear-gradient(135deg,#7057e8,#3caee9);box-shadow:var(--shadow)}
+.hero h1{margin:0 0 4px;font-size:clamp(31px,6vw,51px)}.hero p{margin:0;opacity:.94;font-size:17px}.goal{margin-top:17px;background:#ffffff1d;border:1px solid #ffffff36;padding:12px 15px;border-radius:15px;font-weight:700}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:15px}.stat{background:#ffffff1d;border:1px solid #ffffff35;border-radius:16px;padding:11px 13px}.stat span{font-size:12px;opacity:.9}.stat b{display:block;font-size:24px;margin-top:2px}
+.grid2{display:grid;grid-template-columns:1.4fr .6fr;gap:18px;margin:18px 0}.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:19px;box-shadow:var(--shadow)}
+h2,h3{margin-top:0}.bar{height:18px;background:#ececf4;border-radius:99px;overflow:hidden}.fill{height:100%;background:linear-gradient(90deg,#7057e8,#3caee9);transition:.3s}
+.pace{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:14px}.mini{background:#f7f7fb;border-radius:13px;padding:10px}.mini b{display:block;font-size:20px}.muted{color:var(--muted);font-size:13px}.status{font-weight:800;margin-top:12px}.onpace{color:var(--green)}.behind{color:var(--red)}.ahead{color:var(--purple)}
+.controls{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.btn{border:0;border-radius:12px;padding:10px 14px;font-weight:800}.primary{background:var(--purple);color:#fff}.light{background:#efeff7;color:#514a70}.green{background:#e6f8ef;color:#117b52}
+.jumps{display:flex;gap:7px;flex-wrap:wrap;margin:17px 0}.jumps button{border:1px solid var(--line);background:#fff;border-radius:99px;padding:8px 11px;font-weight:800;color:#565d71}
+.wins{line-height:1.9}.win{display:inline-block;background:#fff5d7;border-radius:9px;padding:2px 8px;margin:2px}
+.packet{margin:17px 0}.packet.done{border:2px solid var(--green)}.packetTop{display:flex;justify-content:space-between;gap:14px}.num{text-transform:uppercase;letter-spacing:.08em;font-size:12px;color:var(--muted);font-weight:800}.packet h3{font-size:25px;margin:3px 0}.badge{white-space:nowrap;border-radius:99px;padding:7px 11px;background:#f0edff;color:#5847c9;font-weight:800;height:max-content}
+.packetLine{display:flex;justify-content:space-between;margin:15px 0 6px;color:var(--muted);font-size:13px;font-weight:800}
+.section{display:flex;align-items:center;gap:11px;border-top:1px solid var(--line);padding:11px 4px}.section input{width:21px;height:21px;accent-color:var(--purple);flex:0 0 auto}.section.done .sectionTitle{text-decoration:line-through;color:#9499a8}.sectionTitle{flex:1;line-height:1.35}.sectionTopic{display:block;font-size:13px;font-weight:650}.sectionType{font-size:11px;color:var(--muted);margin-top:2px}
+.section select{border:1px solid var(--line);border-radius:9px;padding:5px 7px;background:#fafafe;color:var(--ink);font-size:12px}
+.note{width:100%;min-height:65px;border:1px solid var(--line);border-radius:11px;padding:10px;margin-top:12px;resize:vertical;background:#fbfbfe}
+.weekGrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px}.day{border:1px solid var(--line);border-radius:13px;padding:10px;text-align:center}.day b{display:block}.study{background:#f5f2ff}.rest{background:#fafafa;color:#969baa}
+details summary{cursor:pointer;font-weight:800}.fine{font-size:12px;color:var(--muted);line-height:1.5}footer{text-align:center;color:var(--muted);font-size:12px;padding:24px}
+@media(max-width:800px){.stats{grid-template-columns:repeat(2,1fr)}.grid2{grid-template-columns:1fr}.pace{grid-template-columns:1fr 1fr 1fr}.section select{max-width:98px}}
+@media(max-width:520px){.stats{grid-template-columns:1fr 1fr}.packetTop{align-items:flex-start}.packet h3{font-size:22px}.wrap{padding:10px}.hero{border-radius:21px;padding:21px}.section{align-items:flex-start}.section select{font-size:11px}.weekGrid{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<section class="hero">
+<h1>🌟 Abby's Math Mission</h1>
+<p>11 packets • Monday–Thursday plan • Finish by December 31, 2026</p>
+<div class="goal">🎯 Mission goal: complete every section of all 11 packets by December 31, 2026.</div>
+<div class="stats">
+<div class="stat"><span>Packets complete</span><b id="packets">0 / 11</b></div>
+<div class="stat"><span>Sections complete</span><b id="sections">0 / 177</b></div>
+<div class="stat"><span>Overall</span><b id="overall">0%</b></div>
+<div class="stat"><span>Study days left</span><b id="days">—</b></div>
+</div>
+</section>
+
+<div class="jumps" id="jumps"></div>
+
+<section class="grid2">
+<div class="card">
+<h2>📅 Pace to the Finish</h2>
+<div class="bar"><div class="fill" id="overallFill"></div></div>
+<div class="pace">
+<div class="mini"><span class="muted">Required pace</span><b id="required">—</b><span class="muted">sections / study day</span></div>
+<div class="mini"><span class="muted">Today's target</span><b id="target">—</b><span class="muted">sections</span></div>
+<div class="mini"><span class="muted">Sections remaining</span><b id="remaining">177</b><span class="muted">to finish</span></div>
+</div>
+<div class="status" id="paceStatus"></div>
+<p class="muted" style="margin-bottom:0">The pace is based on sections, not individual page check-offs. Larger sections (such as study guides) count as more workload internally.</p>
+</div>
+<div class="card">
+<h2>🏆 Wins</h2>
+<div class="wins" id="wins">Complete your first section to start earning wins!</div>
+<p class="muted" style="margin-top:14px">Monday–Thursday are planned study days. Friday–Sunday are rest/catch-up days.</p>
+</div>
+</section>
+
+<section class="card">
+<h2>🗓️ This Week</h2>
+<div id="weekSummary" class="muted"></div>
+<div class="weekGrid" id="weekGrid"></div>
+</section>
+
+<main id="packetList"></main>
+
+<section class="card">
+<details>
+<summary>⚙️ Parent Tools & Settings</summary>
+<div style="margin-top:14px">
+<p class="fine">Each packet is broken into the actual Student Handouts, Homework, Quizzes/Mini-Quizzes, Study Guide/Review, and Unit Test sections listed in the supplied materials. Checking a section complete is the only progress action; Abby does not need to enter page counts.</p>
+<label class="muted">Optional excluded study dates (holidays/vacations), comma separated, e.g. 2026-09-07, 2026-11-26</label>
+<input id="excluded" style="width:100%;margin-top:6px;border:1px solid var(--line);border-radius:10px;padding:10px" placeholder="YYYY-MM-DD, YYYY-MM-DD" onchange="saveSettings()">
+<div class="controls">
+<button class="btn green" onclick="exportProgress()">💾 Export Progress</button>
+<button class="btn light" onclick="importProgress()">📥 Import Progress</button>
+<button class="btn light" onclick="resetProgress()">↺ Reset</button>
+</div>
+<input id="fileInput" type="file" accept=".json" hidden onchange="loadFile(event)">
+</div>
+</details>
+</section>
+<footer>Abby's Math Mission • Goal: December 31, 2026 • Saved on this device 💜</footer>
+</div>
+
+<script>
+const PACKETS=[{"id": 1, "title": "Rational Number Operations", "emoji": "🔢", "items": [{"topic": "Representations on the Number Line", "label": "Student Handout 1", "weight": 2}, {"topic": "Representations on the Number Line", "label": "Homework 1", "weight": 1}, {"topic": "Adding Integers", "label": "Student Handout 2", "weight": 2}, {"topic": "Adding Integers", "label": "Homework 2", "weight": 1}, {"topic": "Subtracting Integers", "label": "Student Handout 3", "weight": 2}, {"topic": "Subtracting Integers", "label": "Homework 3", "weight": 1}, {"topic": "Adding and Subtracting Rational Numbers I", "label": "Student Handout 4", "weight": 2}, {"topic": "Adding and Subtracting Rational Numbers I", "label": "Homework 4", "weight": 1}, {"topic": "Adding and Subtracting Rational Numbers II", "label": "Student Handout 5", "weight": 2}, {"topic": "Adding and Subtracting Rational Numbers II", "label": "Homework 5", "weight": 1}, {"topic": "Mixed Practice with Rational Numbers I", "label": "Student Handout 6", "weight": 2}, {"topic": "Mixed Practice with Rational Numbers I", "label": "Homework 6", "weight": 1}, {"topic": "Adding and Subtracting Rational Numbers", "label": "Quiz 1", "weight": 2}, {"topic": "Multiplying and Dividing Integers", "label": "Student Handout 7", "weight": 2}, {"topic": "Multiplying and Dividing Integers", "label": "Homework 7", "weight": 1}, {"topic": "Multiplying and Dividing Rational Numbers", "label": "Student Handout 8", "weight": 2}, {"topic": "Multiplying and Dividing Rational Numbers", "label": "Homework 8", "weight": 1}, {"topic": "Mixed Practice with Rational Numbers II", "label": "Student Handout 9", "weight": 2}, {"topic": "Mixed Practice with Rational Numbers II", "label": "Homework 9", "weight": 1}, {"topic": "Rational Numbers", "label": "Unit Study Guide", "weight": 4}, {"topic": "Rational Numbers", "label": "Unit Test", "weight": 2}]}, {"id": 2, "title": "Expressions and Equations", "emoji": "✏️", "items": [{"topic": "Simplifying Expressions", "label": "Student Handout 1", "weight": 2}, {"topic": "Simplifying Expressions", "label": "Homework 1", "weight": 1}, {"topic": "The Distributive Property", "label": "Student Handout 2", "weight": 2}, {"topic": "The Distributive Property", "label": "Homework 2", "weight": 1}, {"topic": "Distributing a Negative Number", "label": "Student Handout 3", "weight": 2}, {"topic": "Distributing a Negative Number", "label": "Homework 3", "weight": 1}, {"topic": "Expressions", "label": "Quiz 1", "weight": 2}, {"topic": "One-Step Equations", "label": "Student Handout 4", "weight": 2}, {"topic": "One-Step Equations", "label": "Homework 4", "weight": 1}, {"topic": "Two-Step Equations", "label": "Student Handout 5", "weight": 2}, {"topic": "Two-Step Equations", "label": "Homework 5", "weight": 1}, {"topic": "Two-Step Equations with Rational Numbers", "label": "Student Handout 6", "weight": 2}, {"topic": "Two-Step Equations with Rational Numbers", "label": "Homework 6", "weight": 1}, {"topic": "Multi-Step Equations with the Distributive Property", "label": "Student Handout 7", "weight": 2}, {"topic": "Multi-Step Equations with the Distributive Property", "label": "Homework 7", "weight": 1}, {"topic": "Solving Equations", "label": "Quiz 2", "weight": 2}, {"topic": "Writing Equations", "label": "Student Handout 8", "weight": 2}, {"topic": "Writing Equations", "label": "Homework 8", "weight": 1}, {"topic": "Applying Multi-Step Equations", "label": "Student Handout 9", "weight": 2}, {"topic": "Applying Multi-Step Equations", "label": "Homework 9", "weight": 1}, {"topic": "Expressions and Equations", "label": "Unit Study Guide", "weight": 4}, {"topic": "Expressions and Equations", "label": "Unit Test", "weight": 3}]}, {"id": 3, "title": "Inequalities", "emoji": "⚖️", "items": [{"topic": "Intro to Inequalities", "label": "Student Handout 1", "weight": 2}, {"topic": "Intro to Inequalities", "label": "Homework 1", "weight": 1}, {"topic": "One-Step Inequalities", "label": "Student Handout 2", "weight": 2}, {"topic": "One-Step Inequalities", "label": "Homework 2", "weight": 1}, {"topic": "Two-Step Inequalities", "label": "Student Handout 3", "weight": 2}, {"topic": "Two-Step Inequalities", "label": "Homework 3", "weight": 1}, {"topic": "Inequalities", "label": "Quiz 1", "weight": 1}, {"topic": "Writing Inequalities", "label": "Student Handout 4", "weight": 2}, {"topic": "Writing Inequalities", "label": "Homework 4", "weight": 1}, {"topic": "Application of Inequalities", "label": "Student Handout 5", "weight": 2}, {"topic": "Application of Inequalities", "label": "Homework 5", "weight": 1}, {"topic": "Inequalities", "label": "Unit Study Guide", "weight": 3}, {"topic": "Inequalities", "label": "Unit Test", "weight": 3}]}, {"id": 4, "title": "Proportional Relationships", "emoji": "📈", "items": [{"topic": "Constant of Proportionality", "label": "Student Handout 1", "weight": 2}, {"topic": "Constant of Proportionality", "label": "Homework 1", "weight": 1}, {"topic": "Proportional Relationships: Tables", "label": "Student Handout 2", "weight": 2}, {"topic": "Proportional Relationships: Tables", "label": "Homework 2", "weight": 1}, {"topic": "Proportional Relationships: Graphs", "label": "Student Handout 3", "weight": 2}, {"topic": "Proportional Relationships: Graphs", "label": "Homework 3", "weight": 1}, {"topic": "Representing Proportional Relationships", "label": "Student Handout 4", "weight": 2}, {"topic": "Representing Proportional Relationships", "label": "Homework 4", "weight": 1}, {"topic": "Non-Proportional Relationships", "label": "Student Handout 5", "weight": 2}, {"topic": "Non-Proportional Relationships", "label": "Homework 5", "weight": 1}, {"topic": "Proportional Relationships", "label": "Quiz 1", "weight": 2}, {"topic": "Fractional Unit Rates", "label": "Student Handout 6", "weight": 2}, {"topic": "Fractional Unit Rates", "label": "Homework 6", "weight": 1}, {"topic": "Proportional Relationships", "label": "Unit Study Guide", "weight": 4}, {"topic": "Proportional Relationships", "label": "Unit Test", "weight": 3}]}, {"id": 5, "title": "Percents", "emoji": "💯", "items": [{"topic": "Ratios and Proportions", "label": "Student Handout 1", "weight": 2}, {"topic": "Ratios and Proportions", "label": "Homework 1", "weight": 1}, {"topic": "Intro to Percents", "label": "Student Handout 2", "weight": 2}, {"topic": "Intro to Percents", "label": "Homework 2", "weight": 1}, {"topic": "Application of Percents", "label": "Student Handout 3", "weight": 2}, {"topic": "Application of Percents", "label": "Homework 3", "weight": 1}, {"topic": "Percents", "label": "Quiz 1", "weight": 2}, {"topic": "Multi-Step Percent Application", "label": "Student Handout 4", "weight": 2}, {"topic": "Multi-Step Percent Application", "label": "Homework 4", "weight": 1}, {"topic": "Percent of Change", "label": "Student Handout 5", "weight": 2}, {"topic": "Percent of Change", "label": "Homework 5", "weight": 1}, {"topic": "Percent Error", "label": "Student Handout 6", "weight": 2}, {"topic": "Percent Error", "label": "Homework 6", "weight": 1}, {"topic": "Simple Interest", "label": "Student Handout 7", "weight": 2}, {"topic": "Simple Interest", "label": "Homework 7", "weight": 1}, {"topic": "Percents", "label": "Unit Study Guide", "weight": 4}, {"topic": "Percents", "label": "Unit Test", "weight": 3}]}, {"id": 6, "title": "Angles and Triangles", "emoji": "📐", "items": [{"topic": "Complementary and Supplementary Angles", "label": "Student Handout 1", "weight": 2}, {"topic": "Complementary and Supplementary Angles", "label": "Homework 1", "weight": 1}, {"topic": "Vertical and Adjacent Angles", "label": "Student Handout 2", "weight": 2}, {"topic": "Vertical and Adjacent Angles", "label": "Homework 2", "weight": 1}, {"topic": "Angle Relationships", "label": "Mini-Quiz 1", "weight": 1}, {"topic": "Angle Relationships in Triangles", "label": "Student Handout 3", "weight": 2}, {"topic": "Angle Relationships in Triangles", "label": "Homework 3", "weight": 1}, {"topic": "Side Lengths of Triangles", "label": "Student Handout 4", "weight": 2}, {"topic": "Side Lengths of Triangles", "label": "Homework 4", "weight": 1}, {"topic": "Constructing Triangles", "label": "Student Handout 5", "weight": 2}, {"topic": "Constructing Triangles", "label": "Homework 5", "weight": 1}, {"topic": "Triangles", "label": "Mini-Quiz 2", "weight": 1}, {"topic": "Angles and Triangles", "label": "Unit Study Guide", "weight": 3}, {"topic": "Angles and Triangles", "label": "Unit Test", "weight": 3}]}, {"id": 7, "title": "Plane Geometry and Similarity", "emoji": "🔺", "items": [{"topic": "Circumference of a Circle", "label": "Student Handout 1", "weight": 2}, {"topic": "Circumference of a Circle", "label": "Homework 1", "weight": 1}, {"topic": "Area of a Circle", "label": "Student Handout 2", "weight": 2}, {"topic": "Area of a Circle", "label": "Homework 2", "weight": 1}, {"topic": "Area of Rectangles & Parallelograms", "label": "Student Handout 3", "weight": 2}, {"topic": "Area of Rectangles & Parallelograms", "label": "Homework 3", "weight": 1}, {"topic": "Area of Triangles & Trapezoids", "label": "Student Handout 4", "weight": 2}, {"topic": "Area of Triangles & Trapezoids", "label": "Homework 4", "weight": 1}, {"topic": "Area of Composite Figures", "label": "Student Handout 5", "weight": 2}, {"topic": "Area of Composite Figures", "label": "Homework 5", "weight": 1}, {"topic": "Problem Solving with Composite Figures", "label": "Student Handout 6", "weight": 2}, {"topic": "Problem Solving with Composite Figures", "label": "Homework 6", "weight": 1}, {"topic": "Plane Geometry", "label": "Quiz 1", "weight": 2}, {"topic": "Intro to Similarity", "label": "Student Handout 7", "weight": 2}, {"topic": "Intro to Similarity", "label": "Homework 7", "weight": 1}, {"topic": "Similar Figures & Scale Drawings", "label": "Student Handout 8", "weight": 2}, {"topic": "Similar Figures & Scale Drawings", "label": "Homework 8", "weight": 1}, {"topic": "Plane Geometry & Similarity", "label": "Unit Study Guide", "weight": 3}, {"topic": "Plane Geometry & Similarity", "label": "Unit Test", "weight": 2}]}, {"id": 8, "title": "Surface Area", "emoji": "📦", "items": [{"topic": "Intro to 3D Figures and Nets", "label": "Student Handout 1", "weight": 2}, {"topic": "Intro to 3D Figures and Nets", "label": "Homework 1", "weight": 1}, {"topic": "Surface Area of Rectangular Prisms", "label": "Student Handout 2", "weight": 2}, {"topic": "Surface Area of Rectangular Prisms", "label": "Homework 2", "weight": 1}, {"topic": "Surface Area of Triangular Prisms", "label": "Student Handout 3", "weight": 2}, {"topic": "Surface Area of Triangular Prisms", "label": "Homework 3", "weight": 1}, {"topic": "Surface Area of Prisms", "label": "Quiz 1", "weight": 2}, {"topic": "Surface Area of Pyramids", "label": "Student Handout 4", "weight": 2}, {"topic": "Surface Area of Pyramids", "label": "Homework 4", "weight": 1}, {"topic": "Surface Area Application", "label": "Student Handout 5", "weight": 2}, {"topic": "Surface Area Application", "label": "Homework 5", "weight": 1}, {"topic": "Surface Area", "label": "Unit Study Guide", "weight": 2}, {"topic": "Surface Area", "label": "Unit Test", "weight": 2}]}, {"id": 9, "title": "Volume", "emoji": "🧊", "items": [{"topic": "Cross Sections of 3D Figures", "label": "Student Handout 1", "weight": 2}, {"topic": "Cross Sections of 3D Figures", "label": "Homework 1", "weight": 1}, {"topic": "Volume of Rectangular Prisms", "label": "Student Handout 2", "weight": 2}, {"topic": "Volume of Rectangular Prisms", "label": "Homework 2", "weight": 1}, {"topic": "Volume of Triangular Prisms", "label": "Student Handout 3", "weight": 2}, {"topic": "Volume of Triangular Prisms", "label": "Homework 3", "weight": 1}, {"topic": "Volume of Prisms", "label": "Quiz 1", "weight": 2}, {"topic": "3D Composite Figures", "label": "Student Handout 4", "weight": 2}, {"topic": "3D Composite Figures", "label": "Homework 4", "weight": 1}, {"topic": "Volume Application", "label": "Student Handout 5", "weight": 2}, {"topic": "Volume Application", "label": "Homework 5", "weight": 1}, {"topic": "Volume", "label": "Unit Study Guide", "weight": 3}, {"topic": "Volume", "label": "Unit Test", "weight": 3}]}, {"id": 10, "title": "Data and Statistics", "emoji": "📊", "items": [{"topic": "Populations and Samples", "label": "Student Handout 1", "weight": 2}, {"topic": "Populations and Samples", "label": "Homework 1", "weight": 1}, {"topic": "Population Inferences", "label": "Student Handout 2", "weight": 2}, {"topic": "Population Inferences", "label": "Homework 2", "weight": 1}, {"topic": "Measures of Center", "label": "Student Handout 3", "weight": 2}, {"topic": "Measures of Center", "label": "Homework 3", "weight": 1}, {"topic": "Measures of Variability", "label": "Student Handout 4", "weight": 2}, {"topic": "Measures of Variability", "label": "Homework 4", "weight": 1}, {"topic": "Data and Statistics", "label": "Quiz 1", "weight": 2}, {"topic": "Comparing Dot Plots", "label": "Student Handout 5", "weight": 2}, {"topic": "Comparing Dot Plots", "label": "Homework 5", "weight": 1}, {"topic": "Comparing Box Plots", "label": "Student Handout 6", "weight": 2}, {"topic": "Comparing Box Plots", "label": "Homework 6", "weight": 1}, {"topic": "Data and Statistics", "label": "Unit Study Guide", "weight": 4}, {"topic": "Data and Statistics", "label": "Unit Test", "weight": 4}]}, {"id": 11, "title": "Probability", "emoji": "🎲", "items": [{"topic": "Simple Probability and Its Complement", "label": "Student Handout 1", "weight": 2}, {"topic": "Simple Probability and Its Complement", "label": "Homework 1", "weight": 1}, {"topic": "Sample Space", "label": "Student Handout 2", "weight": 2}, {"topic": "Sample Space", "label": "Homework 2", "weight": 1}, {"topic": "Experimental and Theoretical Probability", "label": "Student Handout 3", "weight": 2}, {"topic": "Experimental and Theoretical Probability", "label": "Homework 3", "weight": 1}, {"topic": "Simulations and Predictions", "label": "Student Handout 4", "weight": 2}, {"topic": "Simulations and Predictions", "label": "Homework 4", "weight": 1}, {"topic": "Probability", "label": "Quiz 1", "weight": 2}, {"topic": "Independent Events", "label": "Student Handout 5", "weight": 2}, {"topic": "Independent Events", "label": "Homework 5", "weight": 1}, {"topic": "Dependent Events", "label": "Student Handout 6", "weight": 2}, {"topic": "Dependent Events", "label": "Homework 6", "weight": 1}, {"topic": "Probability", "label": "Unit Study Guide", "weight": 4}, {"topic": "Probability", "label": "Unit Test", "weight": 3}]}];
+const TOTAL_SECTIONS=PACKETS.reduce((n,p)=>n+p.items.length,0);
+const TOTAL_WEIGHT=PACKETS.reduce((n,p)=>n+p.items.reduce((s,x)=>s+x.weight,0),0);
+const START=new Date("2026-08-25T00:00:00");
+const END=new Date("2026-12-31T00:00:00");
+const KEY="abbysMathMission2026_sections_v4";
+
+function fresh(){return{packets:PACKETS.map(p=>({items:p.items.map(()=>({done:false,status:"Not started"})),note:""})),excluded:[],history:{}}}
+let state=JSON.parse(localStorage.getItem(KEY)||"null")||fresh();
+if(!state.packets||state.packets.length!==PACKETS.length)state=fresh();
+function save(){localStorage.setItem(KEY,JSON.stringify(state))}
+function dateKey(d){return d.toISOString().slice(0,10)}
+function today(){let d=new Date();return new Date(d.getFullYear(),d.getMonth(),d.getDate())}
+function dayIsStudy(d){let day=d.getDay();if(day===0||day===5||day===6)return false;return !(state.excluded||[]).includes(dateKey(d))}
+function studyDaysBetween(a,b){let n=0,d=new Date(a);d.setHours(0,0,0,0);while(d<=b){if(dayIsStudy(d))n++;d.setDate(d.getDate()+1)}return n}
+function remainingStudyDays(){let n=today();if(n<START)n=new Date(START);if(n>END)return 0;return studyDaysBetween(n,END)}
+function doneSections(){return state.packets.reduce((n,p)=>n+p.items.filter(x=>x.done).length,0)}
+function doneWeight(){return state.packets.reduce((n,p,i)=>n+p.items.reduce((s,x,j)=>s+(x.done?PACKETS[i].items[j].weight:0),0),0)}
+function percent(){return Math.round(doneWeight()/TOTAL_WEIGHT*100)}
+function packetPercent(i){let p=state.packets[i];return Math.round(p.items.filter(x=>x.done).length/p.items.length*100)}
+function fmt(n){return Number.isInteger(n)?n:n.toFixed(1)}
+function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[c]))}
+
+function render(){
+ let ds=doneSections(), rem=TOTAL_SECTIONS-ds, study=remainingStudyDays(), pct=percent(), completedPackets=0;
+ PACKETS.forEach((p,i)=>{if(packetPercent(i)===100)completedPackets++});
+ document.getElementById("packets").textContent=completedPackets+" / "+PACKETS.length;
+ document.getElementById("sections").textContent=ds+" / "+TOTAL_SECTIONS;
+ document.getElementById("overall").textContent=pct+"%";
+ document.getElementById("days").textContent=study;
+ document.getElementById("overallFill").style.width=pct+"%";
+ let req=study?rem/study:rem;
+ document.getElementById("required").textContent=rem?fmt(req):"0";
+ document.getElementById("target").textContent=rem?Math.ceil(req):"0";
+ document.getElementById("remaining").textContent=rem;
+
+ let elapsed=studyDaysBetween(START,today());
+ let totalStudy=studyDaysBetween(START,END);
+ let expected=Math.min(TOTAL_WEIGHT,elapsed*TOTAL_WEIGHT/Math.max(1,totalStudy));
+ let diff=doneWeight()-expected, status=document.getElementById("paceStatus");
+ if(rem===0){status.className="status ahead";status.textContent="🎉 Goal complete! Abby finished all 11 packets!"}
+ else if(diff>=5){status.className="status ahead";status.textContent="🚀 Ahead of pace — keep banking that progress!"}
+ else if(diff>=-5){status.className="status onpace";status.textContent="✅ On pace. Keep going!"}
+ else{status.className="status behind";status.textContent="💪 A little behind pace. A catch-up section can help."}
+
+ renderWins(ds,completedPackets);renderWeek();renderPackets();renderJumps();
+ document.getElementById("excluded").value=(state.excluded||[]).join(", ");
+}
+function renderWins(ds,cp){
+ let w=[];
+ if(ds>=1)w.push("⭐ First section");
+ if(ds>=10)w.push("📚 10 sections");
+ if(ds>=25)w.push("🔥 25 sections");
+ if(ds>=50)w.push("💯 50 sections");
+ if(cp>=1)w.push("🏆 First packet");
+ if(cp>=3)w.push("🚀 3 packets");
+ if(cp>=5)w.push("🌟 5 packets");
+ if(cp>=8)w.push("🥇 8 packets");
+ if(cp>=10)w.push("🏅 10 packets");
+ if(cp===11)w.push("👑 ALL 11 COMPLETE!");
+ document.getElementById("wins").innerHTML=w.length?w.map(x=>`<span class="win">${x}</span>`).join(" "):"Complete your first section to start earning wins!";
+}
+function renderWeek(){
+ let d=today(), monday=new Date(d);monday.setDate(d.getDate()-((d.getDay()+6)%7));
+ let sum=0,html="";
+ for(let i=0;i<4;i++){
+   let x=new Date(monday);x.setDate(monday.getDate()+i);let k=dateKey(x),n=state.history[k]||0;
+   sum+=n;html+=`<div class="day ${dayIsStudy(x)?"study":"rest"}"><b>${["Mon","Tue","Wed","Thu"][i]}</b><span>${n} section${n===1?"":"s"}</span></div>`;
+ }
+ let study=remainingStudyDays(),rem=TOTAL_SECTIONS-doneSections(),req=study?rem/study:0;
+ document.getElementById("weekSummary").innerHTML=`You've completed <b>${sum} section${sum===1?"":"s"}</b> this Monday–Thursday. Current required pace is <b>${fmt(req)} sections per study day</b>.`;
+ document.getElementById("weekGrid").innerHTML=html;
+}
+function renderJumps(){document.getElementById("jumps").innerHTML=PACKETS.map(p=>`<button onclick="document.getElementById('packet${p.id}').scrollIntoView({behavior:'smooth'})">${p.emoji} ${p.id}</button>`).join("")}
+function renderPackets(){
+ let main=document.getElementById("packetList");main.innerHTML="";
+ PACKETS.forEach((p,i)=>{
+   let s=state.packets[i],done=s.items.filter(x=>x.done).length,pc=packetPercent(i);
+   let el=document.createElement("section");el.className="card packet"+(pc===100?" done":"");el.id="packet"+p.id;
+   el.innerHTML=`<div class="packetTop"><div><div class="num">Packet ${p.id} of ${PACKETS.length}</div><h3>${p.emoji} ${esc(p.title)}</h3><div class="muted">${done} of ${p.items.length} sections complete</div></div><div class="badge">${pc===100?"🏆 Complete":pc+"%"}</div></div>
+   <div class="packetLine"><span>${done} / ${p.items.length} sections</span><span>${p.items.length-done} remaining</span></div>
+   <div class="bar"><div class="fill" style="width:${pc}%"></div></div>
+   <div style="margin-top:10px">${p.items.map((x,j)=>`<div class="section ${s.items[j].done?"done":""}">
+   <input type="checkbox" ${s.items[j].done?"checked":""} onchange="toggleSection(${i},${j})">
+   <div class="sectionTitle"><span class="sectionTopic">${esc(x.topic)}</span><span class="sectionType">${esc(x.label)}</span></div>
+   <select onchange="setStatus(${i},${j},this.value)">
+   ${["Not started","In progress","Complete"].map(v=>`<option ${s.items[j].status===v?"selected":""}>${v}</option>`).join("")}
+   </select></div>`).join("")}</div>
+   <textarea class="note" placeholder="Optional note about this packet..." onchange="setNote(${i},this.value)">${esc(s.note)}</textarea>`;
+   main.appendChild(el);
+ });
+}
+function recordSection(){let k=dateKey(today());state.history[k]=(state.history[k]||0)+1}
+function toggleSection(i,j){
+ let item=state.packets[i].items[j],was=item.done;item.done=!was;item.status=item.done?"Complete":"Not started";if(item.done)recordSection();save();render();
+}
+function setStatus(i,j,v){
+ let item=state.packets[i].items[j],was=item.done;item.status=v;item.done=v==="Complete";if(!was&&item.done)recordSection();save();render();
+}
+function setNote(i,v){state.packets[i].note=v;save()}
+function saveSettings(){state.excluded=document.getElementById("excluded").value.split(",").map(x=>x.trim()).filter(Boolean);save();render()}
+function exportProgress(){let blob=new Blob([JSON.stringify(state,null,2)],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="Abbys_Math_Mission_2026_Progress.json";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),500)}
+function importProgress(){document.getElementById("fileInput").click()}
+function loadFile(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let x=JSON.parse(r.result);if(!x.packets||x.packets.length!==PACKETS.length)throw 0;state=x;save();render();alert("Progress loaded!")}catch{alert("That is not a valid Abby's Math Mission progress file.")}};r.readAsText(f)}
+function resetProgress(){if(confirm("Reset all progress for all 11 packets? This cannot be undone.")){state=fresh();save();render()}}
+render();
+</script>
+</body>
+</html>
