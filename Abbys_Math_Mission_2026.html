@@ -408,6 +408,7 @@ function renderPackets(){
    el.innerHTML=`<div class="packetTop" onclick="togglePacket(${p.id})"><div><div class="num">Packet ${p.id} of ${PACKETS.length}</div><h3>${p.emoji} ${esc(p.title)}</h3><div class="muted">${done} of ${p.items.length} sections complete</div></div><div style="display:flex;align-items:center;gap:10px"><div class="badge">${pc===100?"🏆 Complete":pc+"%"}</div><span class="chevron${open?" open":""}">▸</span></div></div>
    <div class="packetLine"><span>${done} / ${p.items.length} sections</span><span>${p.items.length-done} remaining</span></div>
    <div class="bar"><div class="fill" style="width:${pc}%"></div></div>
+   ${pc<100?`<div class="controls" style="margin-top:10px"><button class="btn primary" onclick="event.stopPropagation();completePacket(event,${p.id})">✅ Mark Whole Packet Complete</button></div>`:""}
    <div class="packetBody${open?" open":""}">
    <div style="margin-top:10px">${p.items.map((x,j)=>`<div class="section ${s.items[j].done?"done":""}">
    <label class="sectionMain">
@@ -449,6 +450,20 @@ function setStatus(ev,i,j,v){
  }
  save();render();
  if(!was&&item.done&&!wasPacketComplete&&packetPercent(i)===100)flashPacketComplete(PACKETS[i].id);
+ if(winList(doneSections(),completedPacketsCount()).length>beforeWins)burstConfetti();
+}
+function completePacket(ev,id){
+ let i=PACKETS.findIndex(p=>p.id===id);
+ if(i<0)return;
+ let s=state.packets[i];
+ if(s.items.every(x=>x.done))return;
+ if(!confirm(`Mark all ${PACKETS[i].items.length} sections in Packet ${id} — ${PACKETS[i].title} — as complete?`))return;
+ let beforeWins=winList(doneSections(),completedPacketsCount()).length;
+ s.items.forEach(item=>{if(!item.done){item.done=true;item.status="Complete";recordSection()}});
+ if(navigator.vibrate)navigator.vibrate([15,40,15]);
+ if(ev&&ev.target){let r=ev.target.getBoundingClientRect();spawnCelebration(r.left+r.width/2,r.top)}
+ save();render();
+ flashPacketComplete(id);
  if(winList(doneSections(),completedPacketsCount()).length>beforeWins)burstConfetti();
 }
 function setNote(i,v){state.packets[i].note=v;save()}
