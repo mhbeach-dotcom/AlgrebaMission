@@ -49,6 +49,12 @@ h2,h3{margin-top:0}.bar{height:18px;background:var(--cell-empty,#ececf4);border-
 .wins{line-height:1.9}.win{display:inline-block;background:#fff5d7;border-radius:9px;padding:2px 8px;margin:2px}
 .packet{margin:17px 0}.packet.done{border:2px solid var(--green)}.packetTop{display:flex;justify-content:space-between;gap:14px}.num{text-transform:uppercase;letter-spacing:.08em;font-size:12px;color:var(--muted);font-weight:800}.packet h3{font-size:25px;margin:3px 0}.badge{white-space:nowrap;border-radius:99px;padding:7px 11px;background:#f0edff;color:#5847c9;font-weight:800;height:max-content}
 .packetLine{display:flex;justify-content:space-between;margin:15px 0 6px;color:var(--muted);font-size:13px;font-weight:800}
+.packetTop{cursor:pointer;user-select:none}
+.chevron{display:inline-block;font-size:13px;color:var(--muted);transition:transform .25s ease;flex:0 0 auto}
+.chevron.open{transform:rotate(90deg)}
+.packetBody{overflow:hidden;max-height:0;opacity:0;transition:max-height .35s ease,opacity .25s ease}
+.packetBody.open{max-height:4000px;opacity:1}
+@media(prefers-reduced-motion:reduce){.packetBody{transition:none}.chevron{transition:none}}
 .section{display:flex;align-items:center;gap:8px;border-top:1px solid var(--line);padding:4px;flex-wrap:wrap}
 .section .sectionMain{display:flex;align-items:center;gap:11px;flex:1 1 auto;min-width:0;cursor:pointer;padding:9px 4px;min-height:44px}
 .section input{width:22px;height:22px;accent-color:var(--purple);flex:0 0 auto}.section.done .sectionTitle{text-decoration:line-through;color:#9499a8}.sectionTitle{flex:1;line-height:1.35;min-width:0}.sectionTopic{display:block;font-size:13px;font-weight:650}.sectionType{font-size:11px;color:var(--muted);margin-top:2px}
@@ -383,15 +389,26 @@ function renderWeek(){
  document.getElementById("weekSummary").innerHTML=`You've completed <b>${sum} section${sum===1?"":"s"}</b> this Monday–Thursday. Current required pace is <b>${fmt(req)} sections per study day</b>.`;
  document.getElementById("weekGrid").innerHTML=html;
 }
-function renderJumps(){document.getElementById("jumps").innerHTML=PACKETS.map(p=>`<button onclick="document.getElementById('packet${p.id}').scrollIntoView({behavior:'smooth'})">${p.emoji} ${p.id}</button>`).join("")}
+let expandedPackets=new Set();
+function togglePacket(id){
+ if(expandedPackets.has(id))expandedPackets.delete(id);else expandedPackets.add(id);
+ renderPackets();
+}
+function expandAndScroll(id){
+ expandedPackets.add(id);
+ renderPackets();
+ document.getElementById("packet"+id).scrollIntoView({behavior:"smooth"});
+}
+function renderJumps(){document.getElementById("jumps").innerHTML=PACKETS.map(p=>`<button onclick="expandAndScroll(${p.id})">${p.emoji} ${p.id}</button>`).join("")}
 function renderPackets(){
  let main=document.getElementById("packetList");main.innerHTML="";
  PACKETS.forEach((p,i)=>{
-   let s=state.packets[i],done=s.items.filter(x=>x.done).length,pc=packetPercent(i);
+   let s=state.packets[i],done=s.items.filter(x=>x.done).length,pc=packetPercent(i),open=expandedPackets.has(p.id);
    let el=document.createElement("section");el.className="card packet"+(pc===100?" done":"");el.id="packet"+p.id;
-   el.innerHTML=`<div class="packetTop"><div><div class="num">Packet ${p.id} of ${PACKETS.length}</div><h3>${p.emoji} ${esc(p.title)}</h3><div class="muted">${done} of ${p.items.length} sections complete</div></div><div class="badge">${pc===100?"🏆 Complete":pc+"%"}</div></div>
+   el.innerHTML=`<div class="packetTop" onclick="togglePacket(${p.id})"><div><div class="num">Packet ${p.id} of ${PACKETS.length}</div><h3>${p.emoji} ${esc(p.title)}</h3><div class="muted">${done} of ${p.items.length} sections complete</div></div><div style="display:flex;align-items:center;gap:10px"><div class="badge">${pc===100?"🏆 Complete":pc+"%"}</div><span class="chevron${open?" open":""}">▸</span></div></div>
    <div class="packetLine"><span>${done} / ${p.items.length} sections</span><span>${p.items.length-done} remaining</span></div>
    <div class="bar"><div class="fill" style="width:${pc}%"></div></div>
+   <div class="packetBody${open?" open":""}">
    <div style="margin-top:10px">${p.items.map((x,j)=>`<div class="section ${s.items[j].done?"done":""}">
    <label class="sectionMain">
    <input type="checkbox" ${s.items[j].done?"checked":""} onchange="toggleSection(event,${i},${j})">
@@ -400,7 +417,8 @@ function renderPackets(){
    <select onchange="setStatus(event,${i},${j},this.value)">
    ${["Not started","In progress","Complete"].map(v=>`<option ${s.items[j].status===v?"selected":""}>${v}</option>`).join("")}
    </select></div>`).join("")}</div>
-   <textarea class="note" placeholder="Optional note about this packet..." onchange="setNote(${i},this.value)">${esc(s.note)}</textarea>`;
+   <textarea class="note" placeholder="Optional note about this packet..." onchange="setNote(${i},this.value)">${esc(s.note)}</textarea>
+   </div>`;
    main.appendChild(el);
  });
 }
