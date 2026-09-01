@@ -95,6 +95,27 @@ h2,h3{margin-top:0}.bar{height:18px;background:var(--cell-empty,#ececf4);border-
 .rewardRow.unlocked{font-weight:800;color:var(--green)}
 .rewardToast{position:fixed;left:50%;top:16px;transform:translate(-50%,-20px);background:var(--card);color:var(--ink);border:2px solid var(--gold);border-radius:16px;padding:14px 20px;box-shadow:var(--shadow);z-index:1100;opacity:0;transition:all .35s ease;text-align:center;max-width:90vw}
 .rewardToast.show{transform:translate(-50%,0);opacity:1}
+.rewardToast.levelToast{border-color:var(--purple)}
+.buddyAvatarWrap{position:relative;display:inline-block;flex:0 0 auto}
+.accessoryBadge{position:absolute;bottom:-2px;right:-10px;font-size:22px}
+.pickBtn.locked{opacity:.4;filter:grayscale(1);cursor:default}
+.section.boss{background:linear-gradient(90deg,rgba(240,180,60,.14),transparent);border-left:4px solid var(--gold)}
+.bossTag{background:var(--gold);color:#fff;font-size:10px;font-weight:900;padding:2px 6px;border-radius:6px;margin-left:6px;white-space:nowrap;display:inline-block}
+.pathGhost{position:absolute;top:-24px;left:calc(50% - 18px);transform:translateX(-50%);font-size:20px;opacity:.45;filter:grayscale(1)}
+.path .pathRider{left:calc(50% + 18px)}
+.calendarGrid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.calDow{text-align:center;font-size:11px;font-weight:800;color:var(--muted)}
+.calDay{aspect-ratio:1;border-radius:10px;background:var(--cell-empty);display:flex;align-items:center;justify-content:center;font-size:16px;position:relative}
+.calDay.today{outline:2px solid var(--purple);outline-offset:1px}
+.calDay.empty{background:transparent}
+.feedItem{display:flex;justify-content:space-between;gap:10px;padding:8px 4px;border-top:1px solid var(--line);font-size:14px}
+.feedItem:first-child{border-top:0}
+.wheelOverlay{position:fixed;inset:0;background:rgba(20,15,35,.55);z-index:1200;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px}
+.wheel{width:180px;height:180px;border-radius:50%;border:6px solid #fff;transition:transform 2.1s cubic-bezier(.17,.67,.23,1);box-shadow:0 12px 34px rgba(0,0,0,.4)}
+.wheelPointer{font-size:28px;margin-bottom:-14px;z-index:2}
+.wheelCaption{color:#fff;font-weight:800}
+.finishOverlay{position:fixed;inset:0;background:rgba(10,8,20,.7);z-index:1300;display:flex;align-items:center;justify-content:center;padding:20px}
+.finishBanner{background:var(--card);color:var(--ink);border-radius:24px;padding:32px;text-align:center;max-width:360px;box-shadow:var(--shadow)}
 @media(prefers-reduced-motion:reduce){.buddyAvatar,.pathRider{animation:none!important}}
 details summary{cursor:pointer;font-weight:800}.fine{font-size:12px;color:var(--muted);line-height:1.5}footer{text-align:center;color:var(--muted);font-size:12px;padding:24px}
 @media(max-width:800px){.stats{grid-template-columns:repeat(3,1fr)}.grid2{grid-template-columns:1fr}.pace{grid-template-columns:1fr 1fr}}
@@ -117,8 +138,13 @@ details summary{cursor:pointer;font-weight:800}.fine{font-size:12px;color:var(--
 </section>
 
 <section class="card buddyCard">
-<div class="buddyAvatar" id="buddyAvatar">🚀</div>
-<div><div class="muted" style="margin-bottom:2px">Mission Buddy says:</div><div id="buddyCaption" style="font-weight:800;font-size:16px"></div></div>
+<div class="buddyAvatarWrap"><div class="buddyAvatar" id="buddyAvatar">🚀</div><span class="accessoryBadge" id="buddyAccessory"></span></div>
+<div style="flex:1;min-width:0">
+<div class="muted" style="margin-bottom:2px">Mission Buddy says:</div>
+<div id="buddyCaption" style="font-weight:800;font-size:16px"></div>
+<div class="muted" style="margin-top:8px" id="levelLine"></div>
+<div class="bar" style="margin-top:4px;height:10px"><div class="fill" id="levelFill" style="width:0%"></div></div>
+</div>
 </section>
 
 <section class="card">
@@ -126,6 +152,8 @@ details summary{cursor:pointer;font-weight:800}.fine{font-size:12px;color:var(--
 <div class="muted" style="margin-bottom:10px">Pick your mission buddy and favorite colors!</div>
 <div class="pickRow" id="mascotPicker"></div>
 <div class="pickRow" id="themePicker" style="margin-top:10px"></div>
+<div class="muted" style="margin:12px 0 6px">Accessorize your buddy! (unlocks as you finish packets)</div>
+<div class="pickRow" id="accessoryPicker"></div>
 </section>
 
 <section class="card" id="todayCard">
@@ -137,6 +165,7 @@ details summary{cursor:pointer;font-weight:800}.fine{font-size:12px;color:var(--
 
 <section class="card">
 <h2>🗺️ Mission Path</h2>
+<div class="muted" style="margin-bottom:4px">👻 The ghost marker shows where you'd be if exactly on pace</div>
 <div class="pathWrap"><div class="path" id="pathTrail"></div></div>
 </section>
 
@@ -173,6 +202,12 @@ details summary{cursor:pointer;font-weight:800}.fine{font-size:12px;color:var(--
 </section>
 
 <section class="card">
+<h2>📅 Streak Calendar</h2>
+<div class="muted" id="streakCalSummary" style="margin-bottom:10px"></div>
+<div class="calendarGrid" id="streakCalendar"></div>
+</section>
+
+<section class="card">
 <h2>🔥 Year at a Glance</h2>
 <div class="muted" id="heatSummary" style="margin-bottom:10px"></div>
 <div class="heatWrap"><div class="heat" id="heatGrid"></div></div>
@@ -182,6 +217,11 @@ details summary{cursor:pointer;font-weight:800}.fine{font-size:12px;color:var(--
 <h2>🎖️ Trophy Case</h2>
 <div class="muted" style="margin-bottom:10px">Every badge to earn — locked ones show what's next!</div>
 <div class="trophyGrid" id="trophyGrid"></div>
+</section>
+
+<section class="card">
+<h2>📜 Achievement Feed</h2>
+<div id="feedList" class="muted">Nothing yet — complete a section to start your history!</div>
 </section>
 
 <main id="packetList"></main>
@@ -220,6 +260,25 @@ const END=new Date("2026-12-31T00:00:00");
 const KEY="abbysMathMission2026_sections_v4";
 const PREFS_KEY="abbysMathMission_prefs";
 const REWARDS_KEY="abbysMathMission_rewardsText";
+const FEED_KEY="abbysMathMission_feed";
+const LEVELS=[
+ {min:0,title:"Math Rookie",emoji:"🌱"},
+ {min:10,title:"Number Novice",emoji:"🔢"},
+ {min:25,title:"Equation Explorer",emoji:"🧭"},
+ {min:40,title:"Number Ninja",emoji:"🥷"},
+ {min:55,title:"Math Adventurer",emoji:"🗺️"},
+ {min:70,title:"Problem Solver Pro",emoji:"🧠"},
+ {min:85,title:"Math Champion",emoji:"🏆"},
+ {min:100,title:"Math Master",emoji:"👑"}
+];
+const ACCESSORIES=[
+ {id:"shades",emoji:"😎",packets:1},
+ {id:"cape",emoji:"🧣",packets:3},
+ {id:"hat",emoji:"🎩",packets:5},
+ {id:"crown",emoji:"👑",packets:8},
+ {id:"sparkle",emoji:"✨",packets:11}
+];
+const WHEEL_PRIZES=["🌟 Bonus star for you!","🎉 Extra big cheer — you're amazing!","💪 You're crushing it — keep going!","🍪 Snack break idea: ask for a treat!","ACCESSORY","🔁 Nothing this time — spin again next time!"];
 const MASCOTS=[{id:"rocket",emoji:"🚀"},{id:"unicorn",emoji:"🦄"},{id:"dino",emoji:"🦖"},{id:"robot",emoji:"🤖"}];
 const THEMES=[{id:"classic",grad:"linear-gradient(135deg,#7057e8,#3caee9)"},{id:"space",grad:"linear-gradient(135deg,#4c3bcf,#1fb6c9)"},{id:"unicorn",grad:"linear-gradient(135deg,#ec6ad0,#8b7bf5)"},{id:"ocean",grad:"linear-gradient(135deg,#0ea5b7,#2f6fed)"}];
 const JOKES=[
@@ -249,7 +308,7 @@ function fresh(){return{packets:PACKETS.map(p=>({items:p.items.map(()=>({done:fa
 let state=JSON.parse(localStorage.getItem(KEY)||"null")||fresh();
 if(!state.packets||state.packets.length!==PACKETS.length)state=fresh();
 function save(){localStorage.setItem(KEY,JSON.stringify(state))}
-function defaultPrefs(){return{name:"Abby",mascot:"rocket",theme:"classic"}}
+function defaultPrefs(){return{name:"Abby",mascot:"rocket",theme:"classic",accessory:null}}
 let prefs=Object.assign(defaultPrefs(),JSON.parse(localStorage.getItem(PREFS_KEY)||"null")||{});
 function savePrefs(){localStorage.setItem(PREFS_KEY,JSON.stringify(prefs))}
 function getRewards(){
@@ -284,6 +343,97 @@ const BADGES=[
  {id:"all-complete",emoji:"👑",label:"ALL 11 COMPLETE!",test:(ds,cp,st)=>cp===11}
 ];
 function winList(ds,cp,st){return BADGES.filter(b=>b.test(ds,cp,st)).map(b=>`${b.emoji} ${b.label}`)}
+function levelIndexForPct(pct){let idx=0;LEVELS.forEach((l,i)=>{if(pct>=l.min)idx=i});return idx}
+function currentLevel(pct){return LEVELS[levelIndexForPct(pct)]}
+function nextLevel(pct){return LEVELS[levelIndexForPct(pct)+1]||null}
+function accessoryEmoji(){let a=ACCESSORIES.find(a=>a.id===prefs.accessory);return a?a.emoji:""}
+function getFeed(){try{return JSON.parse(localStorage.getItem(FEED_KEY)||"[]")}catch(e){return []}}
+function logAchievement(text){
+ let feed=getFeed();
+ feed.unshift({text,at:Date.now()});
+ if(feed.length>50)feed.length=50;
+ localStorage.setItem(FEED_KEY,JSON.stringify(feed));
+}
+function snapshotProgress(){
+ let ds=doneSections(),cp=completedPacketsCount(),st=computeStreak();
+ let badgeIds=new Set(BADGES.filter(b=>b.test(ds,cp,st)).map(b=>b.id));
+ return {ds,cp,st,badgeIds,level:levelIndexForPct(percent())};
+}
+function afterProgressChange(before){
+ let after=snapshotProgress();
+ let newBadges=BADGES.filter(b=>after.badgeIds.has(b.id)&&!before.badgeIds.has(b.id));
+ if(newBadges.length){
+   burstConfetti();
+   newBadges.forEach(b=>logAchievement(`${b.emoji} Unlocked: ${b.label}`));
+   if(newBadges.some(b=>b.id==="all-complete"))showFinishLineTakeover();
+ }
+ checkRewardUnlocks(before.cp);
+ if(after.level>before.level)showLevelUpToast(LEVELS[after.level]);
+ if(after.ds>before.ds&&after.ds%5===0)spinWheel();
+}
+function bossDefeated(){
+ burstConfetti();
+ let t=document.createElement("div");t.className="rewardToast";t.innerHTML="⚔️ <b>Boss Defeated!</b><br>Unit Test cleared!";
+ document.body.appendChild(t);
+ setTimeout(()=>t.classList.add("show"),20);
+ setTimeout(()=>{t.classList.remove("show");setTimeout(()=>t.remove(),400)},4200);
+ logAchievement("⚔️ Boss defeated: Unit Test");
+}
+function showLevelUpToast(level){
+ let t=document.createElement("div");t.className="rewardToast levelToast";
+ t.innerHTML=`${level.emoji} <b>Level Up!</b><br>You're now a ${esc(level.title)}!`;
+ document.body.appendChild(t);
+ setTimeout(()=>t.classList.add("show"),20);
+ setTimeout(()=>{t.classList.remove("show");setTimeout(()=>t.remove(),400)},4200);
+ logAchievement(`${level.emoji} Level up: ${level.title}`);
+ burstConfetti();
+}
+function spinWheel(){
+ let overlay=document.createElement("div");overlay.className="wheelOverlay";
+ let n=WHEEL_PRIZES.length,wedgeDeg=360/n;
+ let colors=["#7057e8","#35a8e5","#18a66a","#f0b43c","#dc5b67","#ec6ad0"];
+ let gradient=WHEEL_PRIZES.map((_,i)=>`${colors[i%colors.length]} ${i*wedgeDeg}deg ${(i+1)*wedgeDeg}deg`).join(",");
+ let landIdx=Math.floor(Math.random()*n);
+ let finalDeg=360*4+(360-(landIdx*wedgeDeg+wedgeDeg/2));
+ overlay.innerHTML=`<div class="wheelPointer">🔽</div><div class="wheel" style="background:conic-gradient(${gradient})"></div><div class="wheelCaption">Spinning for a mystery prize...</div>`;
+ document.body.appendChild(overlay);
+ let wheelEl=overlay.querySelector(".wheel");
+ requestAnimationFrame(()=>{wheelEl.style.transform=`rotate(${finalDeg}deg)`});
+ setTimeout(()=>{
+   let prizeText=WHEEL_PRIZES[landIdx];
+   if(prizeText==="ACCESSORY"){
+     let cp=completedPacketsCount();
+     let unlocked=ACCESSORIES.filter(a=>cp>=a.packets);
+     if(unlocked.length){
+       let pick=unlocked[Math.floor(Math.random()*unlocked.length)];
+       prefs.accessory=pick.id;savePrefs();render();
+       prizeText=`${pick.emoji} Your buddy is now wearing something new!`;
+     }else{
+       prizeText="🌟 Bonus star for you!";
+     }
+   }
+   overlay.remove();
+   let t=document.createElement("div");t.className="rewardToast";t.innerHTML=`🎡 <b>Mystery Prize!</b><br>${esc(prizeText)}`;
+   document.body.appendChild(t);
+   setTimeout(()=>t.classList.add("show"),20);
+   setTimeout(()=>{t.classList.remove("show");setTimeout(()=>t.remove(),400)},4200);
+   logAchievement(`🎡 Mystery wheel: ${prizeText}`);
+   playChime();
+ },2300);
+}
+function showFinishLineTakeover(){
+ let overlay=document.createElement("div");overlay.className="finishOverlay";
+ overlay.innerHTML=`<div class="finishBanner">
+   <div style="font-size:64px">${mascotEmoji()}${accessoryEmoji()}</div>
+   <h2 style="margin:10px 0 4px">🎉 MISSION COMPLETE! 🎉</h2>
+   <p style="font-weight:800;font-size:18px;margin:0 0 16px">${esc(prefs.name)} finished all 11 packets!</p>
+   <button class="btn primary" onclick="this.closest('.finishOverlay').remove()">Close</button>
+ </div>`;
+ document.body.appendChild(overlay);
+ burstConfetti();
+ setTimeout(burstConfetti,500);
+ setTimeout(burstConfetti,1000);
+}
 function computeStreak(){
  let streak=0,cursor=today(),todayKey=dateKey(cursor);
  while(cursor>=START){
@@ -336,7 +486,7 @@ function render(){
  else if(diff>=-5){status.className="status onpace";status.textContent="✅ On pace. Keep going!"}
  else{status.className="status behind";status.textContent="💪 A little behind pace. A catch-up section can help."}
 
- renderWins(ds,completedPackets,streak);renderWeek();renderPackets();renderJumps();renderToday();renderHeat();renderTrophyCase(ds,completedPackets,streak);renderRewards();renderBuddy();renderPath();
+ renderWins(ds,completedPackets,streak);renderWeek();renderPackets();renderJumps();renderToday();renderHeat();renderTrophyCase(ds,completedPackets,streak);renderRewards();renderBuddy();renderPath();renderStreakCalendar();renderAchievementFeed();
  document.getElementById("excluded").value=(state.excluded||[]).join(", ");
  document.getElementById("soundToggle").checked=soundEnabled();
  document.getElementById("nameInput").value=prefs.name;
@@ -404,9 +554,16 @@ function applyPrefs(){
 function setName(v){prefs.name=(v||"").trim()||"Abby";savePrefs();render()}
 function setMascot(id){prefs.mascot=id;savePrefs();render()}
 function setTheme(id){prefs.theme=id;savePrefs();render()}
+function setAccessory(id){prefs.accessory=id;savePrefs();render()}
 function renderPickers(){
  document.getElementById("mascotPicker").innerHTML=MASCOTS.map(m=>`<button class="pickBtn${prefs.mascot===m.id?" selected":""}" onclick="setMascot('${m.id}')">${m.emoji}</button>`).join("");
  document.getElementById("themePicker").innerHTML=THEMES.map(t=>`<button class="themeSwatch${prefs.theme===t.id?" selected":""}" style="background:${t.grad}" onclick="setTheme('${t.id}')" title="${t.id}"></button>`).join("");
+ let cp=completedPacketsCount();
+ let noneBtn=`<button class="pickBtn${!prefs.accessory?" selected":""}" onclick="setAccessory(null)" title="No accessory">🚫</button>`;
+ document.getElementById("accessoryPicker").innerHTML=noneBtn+ACCESSORIES.map(a=>{
+   let unlocked=cp>=a.packets;
+   return `<button class="pickBtn${prefs.accessory===a.id?" selected":""}${unlocked?"":" locked"}" onclick="${unlocked?`setAccessory('${a.id}')`:""}" title="${unlocked?"":"Unlocks at "+a.packets+" packets"}">${unlocked?a.emoji:"🔒"}</button>`;
+ }).join("");
 }
 function buddyCaption(pct,name){
  if(pct>=100)return `WE DID IT, ${name}! 🎉👑`;
@@ -418,7 +575,12 @@ function buddyCaption(pct,name){
 }
 function renderBuddy(){
  document.getElementById("buddyAvatar").textContent=mascotEmoji();
+ document.getElementById("buddyAccessory").textContent=accessoryEmoji();
  document.getElementById("buddyCaption").textContent=buddyCaption(percent(),prefs.name);
+ let pct=percent(),lvl=currentLevel(pct),nxt=nextLevel(pct),lvlNum=levelIndexForPct(pct)+1;
+ document.getElementById("levelLine").textContent=nxt?`${lvl.emoji} Level ${lvlNum}: ${lvl.title} — ${nxt.min-pct}% to ${nxt.title}`:`${lvl.emoji} Level ${lvlNum}: ${lvl.title} — MAX LEVEL!`;
+ let span=nxt?nxt.min-lvl.min:1,into=nxt?pct-lvl.min:span;
+ document.getElementById("levelFill").style.width=Math.min(100,Math.round(into/span*100))+"%";
  renderPickers();
 }
 function cheerBuddy(){
@@ -430,14 +592,42 @@ function renderPath(){
  let wrap=document.getElementById("pathTrail");
  let activeIdx=PACKETS.findIndex((p,i)=>packetPercent(i)<100);
  if(activeIdx<0)activeIdx=PACKETS.length-1;
+ let elapsed=studyDaysBetween(START,today());
+ let totalStudy=studyDaysBetween(START,END);
+ let expected=Math.min(TOTAL_WEIGHT,elapsed*TOTAL_WEIGHT/Math.max(1,totalStudy));
+ let expectedPct=TOTAL_WEIGHT?Math.min(100,expected/TOTAL_WEIGHT*100):0;
+ let ghostIdx=Math.min(PACKETS.length-1,Math.max(0,Math.floor(expectedPct/100*PACKETS.length)));
  wrap.innerHTML=PACKETS.map((p,i)=>{
-   let pc=packetPercent(i),isActive=i===activeIdx;
+   let pc=packetPercent(i),isActive=i===activeIdx,isGhost=i===ghostIdx;
    return `<div class="pathStop${pc===100?" complete":""}" style="--pc:${pc}" onclick="expandAndScroll(${p.id})">
-   ${isActive?`<div class="pathRider">${mascotEmoji()}</div>`:""}
+   ${isGhost?`<div class="pathGhost" title="On-pace marker — where you'd be exactly on schedule">👻</div>`:""}
+   ${isActive?`<div class="pathRider">${mascotEmoji()}${accessoryEmoji()}</div>`:""}
    <div class="ring">${p.emoji}</div>
    <div class="label">${p.id}. ${pc===100?"✅":pc+"%"}</div>
    </div>`;
  }).join("");
+}
+function renderStreakCalendar(){
+ let el=document.getElementById("streakCalendar");
+ let d=today(),year=d.getFullYear(),month=d.getMonth();
+ let startPad=new Date(year,month,1).getDay();
+ let daysInMonth=new Date(year,month+1,0).getDate();
+ let cells=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"].map(w=>`<div class="calDow">${w}</div>`);
+ for(let k=0;k<startPad;k++)cells.push('<div class="calDay empty"></div>');
+ for(let day=1;day<=daysInMonth;day++){
+   let dt=new Date(year,month,day),n=state.history[dateKey(dt)]||0,isToday=dateKey(dt)===dateKey(d);
+   let flame=n>0?(n>=3?"🔥🔥":"🔥"):(dayIsStudy(dt)?"·":"");
+   cells.push(`<div class="calDay${isToday?" today":""}" title="${dateKey(dt)}: ${n} section${n===1?"":"s"}">${flame}</div>`);
+ }
+ el.innerHTML=cells.join("");
+ let streak=computeStreak();
+ let monthName=d.toLocaleDateString(undefined,{month:"long",year:"numeric"});
+ document.getElementById("streakCalSummary").textContent=`${monthName} — current streak: ${streak} day${streak===1?"":"s"} 🔥`;
+}
+function renderAchievementFeed(){
+ let feed=getFeed(),el=document.getElementById("feedList");
+ if(!feed.length){el.innerHTML="Nothing yet — complete a section to start your history!";return}
+ el.innerHTML=feed.map(f=>`<div class="feedItem"><span>${esc(f.text)}</span><span class="muted" style="font-size:11px">${new Date(f.at).toLocaleDateString(undefined,{month:"short",day:"numeric"})}</span></div>`).join("");
 }
 function renderTrophyCase(ds,cp,st){
  document.getElementById("trophyGrid").innerHTML=BADGES.map(b=>{
@@ -461,7 +651,7 @@ function showRewardToast(text){
 }
 function checkRewardUnlocks(beforeCp){
  let cp=completedPacketsCount();
- getRewards().filter(r=>r.n>beforeCp&&r.n<=cp).forEach(r=>showRewardToast(r.text));
+ getRewards().filter(r=>r.n>beforeCp&&r.n<=cp).forEach(r=>{showRewardToast(r.text);logAchievement(`🎁 Reward unlocked: ${r.text}`)});
 }
 function soundEnabled(){return localStorage.getItem("abbysMathMission_sound")!=="off"}
 function toggleSound(){localStorage.setItem("abbysMathMission_sound",document.getElementById("soundToggle").checked?"on":"off")}
@@ -597,10 +787,10 @@ function renderPackets(){
    <div class="bar"><div class="fill" style="width:${pc}%"></div></div>
    ${pc<100?`<div class="controls" style="margin-top:10px"><button class="btn primary" onclick="event.stopPropagation();completePacket(event,${p.id})">✅ Mark Whole Packet Complete</button></div>`:""}
    <div class="packetBody${open?" open":""}">
-   <div style="margin-top:10px">${p.items.map((x,j)=>`<div class="section ${s.items[j].done?"done":""}">
+   <div style="margin-top:10px">${p.items.map((x,j)=>`<div class="section ${s.items[j].done?"done":""}${x.label==="Unit Test"?" boss":""}">
    <label class="sectionMain">
    <input type="checkbox" ${s.items[j].done?"checked":""} onchange="toggleSection(event,${i},${j})">
-   <div class="sectionTitle"><span class="sectionTopic">${esc(x.topic)}</span><span class="sectionType">${esc(x.label)}</span></div>
+   <div class="sectionTitle"><span class="sectionTopic">${esc(x.topic)}${x.label==="Unit Test"?'<span class="bossTag">⚔️ BOSS</span>':""}</span><span class="sectionType">${esc(x.label)}</span></div>
    </label>
    <select onchange="setStatus(event,${i},${j},this.value)">
    ${["Not started","In progress","Complete"].map(v=>`<option ${s.items[j].status===v?"selected":""}>${v}</option>`).join("")}
@@ -613,35 +803,33 @@ function renderPackets(){
 function recordSection(){let k=dateKey(today());state.history[k]=(state.history[k]||0)+1}
 function toggleSection(ev,i,j){
  let item=state.packets[i].items[j],was=item.done;
- let beforeWins=winList(doneSections(),completedPacketsCount(),computeStreak()).length;
- let beforeCp=completedPacketsCount();
+ let before=snapshotProgress();
  let wasPacketComplete=packetPercent(i)===100;
  item.done=!was;item.status=item.done?"Complete":"Not started";
  if(item.done){
    recordSection();
    if(navigator.vibrate)navigator.vibrate(15);
    if(ev&&ev.target){let r=ev.target.getBoundingClientRect();spawnCelebration(r.left+r.width/2,r.top)}
+   if(PACKETS[i].items[j].label==="Unit Test")bossDefeated();
  }
  save();render();
  if(item.done&&!wasPacketComplete&&packetPercent(i)===100)flashPacketComplete(PACKETS[i].id);
- if(winList(doneSections(),completedPacketsCount(),computeStreak()).length>beforeWins)burstConfetti();
- checkRewardUnlocks(beforeCp);
+ afterProgressChange(before);
 }
 function setStatus(ev,i,j,v){
  let item=state.packets[i].items[j],was=item.done;
- let beforeWins=winList(doneSections(),completedPacketsCount(),computeStreak()).length;
- let beforeCp=completedPacketsCount();
+ let before=snapshotProgress();
  let wasPacketComplete=packetPercent(i)===100;
  item.status=v;item.done=v==="Complete";
  if(!was&&item.done){
    recordSection();
    if(navigator.vibrate)navigator.vibrate(15);
    if(ev&&ev.target){let r=ev.target.getBoundingClientRect();spawnCelebration(r.left+r.width/2,r.top)}
+   if(PACKETS[i].items[j].label==="Unit Test")bossDefeated();
  }
  save();render();
  if(!was&&item.done&&!wasPacketComplete&&packetPercent(i)===100)flashPacketComplete(PACKETS[i].id);
- if(winList(doneSections(),completedPacketsCount(),computeStreak()).length>beforeWins)burstConfetti();
- checkRewardUnlocks(beforeCp);
+ afterProgressChange(before);
 }
 function completePacket(ev,id){
  let i=PACKETS.findIndex(p=>p.id===id);
@@ -649,15 +837,15 @@ function completePacket(ev,id){
  let s=state.packets[i];
  if(s.items.every(x=>x.done))return;
  if(!confirm(`Mark all ${PACKETS[i].items.length} sections in Packet ${id} — ${PACKETS[i].title} — as complete?`))return;
- let beforeWins=winList(doneSections(),completedPacketsCount(),computeStreak()).length;
- let beforeCp=completedPacketsCount();
- s.items.forEach(item=>{if(!item.done){item.done=true;item.status="Complete";recordSection()}});
+ let before=snapshotProgress();
+ let bossCleared=false;
+ s.items.forEach((item,j)=>{if(!item.done){item.done=true;item.status="Complete";recordSection();if(PACKETS[i].items[j].label==="Unit Test")bossCleared=true}});
  if(navigator.vibrate)navigator.vibrate([15,40,15]);
  if(ev&&ev.target){let r=ev.target.getBoundingClientRect();spawnCelebration(r.left+r.width/2,r.top)}
  save();render();
  flashPacketComplete(id);
- if(winList(doneSections(),completedPacketsCount(),computeStreak()).length>beforeWins)burstConfetti();
- checkRewardUnlocks(beforeCp);
+ if(bossCleared)bossDefeated();
+ afterProgressChange(before);
 }
 function setNote(i,v){state.packets[i].note=v;save()}
 function saveSettings(){state.excluded=document.getElementById("excluded").value.split(",").map(x=>x.trim()).filter(Boolean);save();render()}
